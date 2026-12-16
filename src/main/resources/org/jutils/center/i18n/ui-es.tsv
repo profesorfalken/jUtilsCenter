@@ -1,0 +1,384 @@
+# Etiquetas estáticas de páginas; inglés<TAB>español (sin duplicados)
+MEMORY / USE	MEMORIA / USO
+STORAGE / ROOT	ALMACENAMIENTO / RAÍZ
+NETWORK / LINK	RED / ENLACE
+PROCESS TABLE	TABLA DE PROCESOS
+THERMAL / SENSORS	TÉRMICO / SENSORES
+INVENTORY / SERVICES	INVENTARIO / SERVICIOS
+POSTURE / READ-ONLY	POSTURA / SOLO LECTURA
+SELF-CHECK / COLLECTOR	AUTOCONTROL / COLECTOR
+Physical memory, reclaimable cache, swap and pressure.	Memoria física, caché recuperable, swap y presión.
+COMPOSITION	COMPOSICIÓN
+OSHI / MEMINFO	OSHI / MEMINFO
+TOTAL	TOTAL
+USED	USADO
+AVAILABLE	DISPONIBLE
+FREE	LIBRE
+CACHED	CACHÉ
+BUFFERS	BÚFERES
+SWAP USED	SWAP USADO
+PRESSURE	PRESIÓN
+PSI / AVG10	PSI / MEDIA10
+SOME	ALGO
+FULL	COMPLETA
+TOP CONSUMERS	CONSUMIDORES PRINCIPALES
+PHYSICAL MODULES	MÓDULOS FÍSICOS
+SLOT	RANURA
+SIZE	TAMAÑO
+SPEED	VELOCIDAD
+TYPE	TIPO
+No process data.	No hay datos de procesos.
+RSS is resident memory; shared pages can be counted more than once.	RSS es memoria residente; las páginas compartidas pueden contarse más de una vez.
+Not reported by this platform.	No lo reporta esta plataforma.
+Physical modules reported by OSHI; speed may be blank on some systems.	Módulos físicos reportados por OSHI; la velocidad puede faltar en algunos sistemas.
+FILESYSTEM	SISTEMA DE ARCHIVOS
+ROOT /	RAÍZ /
+DEVICE	DISPOSITIVO
+MODEL	MODELO
+I/O THROUGHPUT	RENDIMIENTO DE E/S
+READ	LECTURA
+WRITE	ESCRITURA
+READ IOPS	IOPS LECTURA
+WRITE IOPS	IOPS ESCRITURA
+BUSY	OCUPADO
+THERMAL / SMART	TÉRMICO / SMART
+SENSORS / PRIVILEGES	SENSORES / PERMISOS
+DISK TEMP	TEMP. DISCO
+root filesystem	sistema de archivos raíz
+unavailable	no disponible
+INTERFACE	INTERFAZ
+IP	IP
+MAC	MAC
+LINK SPEED	VELOCIDAD DE ENLACE
+RX TOTAL	RX TOTAL
+TX TOTAL	TX TOTAL
+TRAFFIC	TRÁFICO
+RX ERRORS	ERRORES RX
+TX ERRORS	ERRORES TX
+RX DROPS	DESCARTES RX
+TX DROPS	DESCARTES TX
+CUMULATIVE	ACUMULADO
+downstream	descendente
+upstream	ascendente
+RX + TX total	RX + TX total
+negotiated	negociado
+Network counters are unavailable.	Los contadores de red no están disponibles.
+Cumulative since interface start; compare with the interface totals.	Acumulado desde el inicio de la interfaz; comparar con los totales.
+CPU = 5s DELTA / 100% = 1 LOGICAL CORE	CPU = DELTA 5s / 100% = 1 NÚCLEO LÓGICO
+TOP CPU	TOP CPU
+Filter by PID, name, user or command…	Filtrar por PID, nombre, usuario o comando…
+SORT: CLICK A COLUMN HEADER	ORDEN: PULSAR UNA CABECERA
+No processes match the filter.	Ningún proceso coincide con el filtro.
+CPU %	CPU %
+MEM MiB	MEM MiB
+COMMAND	COMANDO
+Copy row	Copiar fila
+warming…	calentando…
+PACKAGE	PAQUETE
+HOTTEST CORE	NÚCLEO MÁS CALIENTE
+VOLTAGE	VOLTAJE
+LOAD	CARGA
+MISSING READINGS ARE SHOWN AS N/A	LAS LECTURAS AUSENTES SE MUESTRAN COMO N/D
+PACKAGE HISTORY	HISTORIAL DEL PAQUETE
+No sensor readings available.	No hay lecturas de sensores.
+KIND	TIPO
+CHIP	CHIP
+SENSOR	SENSOR
+VALUE	VALOR
+UNIT	UNIDAD
+CPU package	Paquete CPU
+max logical core	núcleo lógico máximo
+maximum reported	máximo reportado
+OPERATING SYSTEM	SISTEMA OPERATIVO
+PACKAGES	PAQUETES
+SYSTEM DETAIL	DETALLE DEL SISTEMA
+FAMILY	FAMILIA
+BUILD	COMPILACIÓN
+PACKAGE MANAGER	GESTOR DE PAQUETES
+INSTALLED	INSTALADOS
+PENDING UPDATES	ACTUALIZACIONES PENDIENTES
+JAVA VERSION	VERSIÓN DE JAVA
+JAVA VENDOR	PROVEEDOR DE JAVA
+APPLICATIONS	APLICACIONES
+No services reported.	No hay servicios reportados.
+SERVICE	SERVICIO
+No applications reported.	No hay aplicaciones reportadas.
+APPLICATION	APLICACIÓN
+runtime	entorno de ejecución
+reported services	servicios reportados
+SNAPSHOT AGE	ANTIGÜEDAD
+No collector warnings in the current snapshot.	No hay avisos del colector en la instantánea actual.
+Collector health, snapshot freshness, warnings and runtime environment.	Salud del colector, frescura, avisos y entorno de ejecución.
+DATA SOURCE	ORIGEN DE DATOS
+SNAPSHOT	INSTANTÁNEA
+CAPTURED	CAPTURADA
+SAMPLE INTERVAL	INTERVALO DE MUESTRA
+INVENTORY CACHE	CACHÉ DE INVENTARIO
+PROCESS CACHE	CACHÉ DE PROCESOS
+LAST ERROR	ÚLTIMO ERROR
+COLLECTOR WARNINGS	AVISOS DEL COLECTOR
+RAW	BRUTO
+RUNTIME	ENTORNO
+OS	SO
+CHECKING	COMPROBANDO
+UNKNOWN	DESCONOCIDO
+REVIEW	REVISAR
+PASS	APTO
+FAIL	FALLO
+WARN	AVISO
+ACTION REQUIRED	ACCIÓN NECESARIA
+READ-ONLY	SOLO LECTURA
+No security checks available.	No hay comprobaciones de seguridad disponibles.
+CHECK	COMPROBACIÓN
+STATUS	ESTADO
+DETAIL	DETALLE
+No security checks are available yet. This is not a PASS.	Aún no hay comprobaciones de seguridad. Esto no es un APTO.
+All evaluated checks passed.	Todas las comprobaciones evaluadas pasaron.
+UPDATED 	ACTUALIZADO 
+stale	obsoleto
+fresh	fresco
+clean	limpio
+see list	ver lista
+in snapshot	en la instantánea
+none	ninguno
+ABOUT	ACERCA DE
+Data: jHardware / jProcesses / jSensors / OSHI	Datos: jHardware / jProcesses / jSensors / OSHI
+jUtils Center 0.1.0 · JavaFX 25 · Java 27	jUtils Center 0.1.0 · JavaFX 25 · Java 27
+LANGUAGE	IDIOMA
+LIVE TELEMETRY	TELEMETRÍA EN VIVO
+LIVE FEED / 2s	FEED EN VIVO / 2s
+CORE ARRAY / MEM / DISK / NET	MATRIZ DE NÚCLEOS / MEM / DISCO / RED
+SYSTEM HEALTH / MEM / DISK / NET	RENDIMIENTO / MEM / DISCO / RED
+CORE ARRAY	MATRIZ DE NÚCLEOS
+CORE LOAD	CARGA DE NÚCLEOS
+CORE TELEMETRY	TELEMETRÍA DE NÚCLEOS
+SAMPLE 2s	MUESTRA 2s
+LOGICAL / LIVE	LÓGICOS / EN VIVO
+CPU	CPU
+MEMORY	MEMORIA
+STORAGE	ALMACENAMIENTO
+NETWORK	RED
+TEMP	TEMPERATURA
+All available signals are within range.	Todas las señales disponibles están dentro de rango.
+SAMPLE	MUESTRA
+Read-only posture checks. No sudo, setuid helper or configuration changes.	Comprobaciones de postura en solo lectura. Sin sudo, programas auxiliares setuid ni cambios de configuración.
+checks passed	comprobaciones correctas
+need review	requieren revisión
+failed checks	comprobaciones fallidas
+not verifiable	no verificables
+security checks not collected yet	comprobaciones de seguridad aún no recopiladas
+security checks were not collected	no se recopilaron comprobaciones de seguridad
+Secure Boot is read from EFI variables; TPM/AppArmor/SELinux/ASLR from sysfs/procfs; firewall, SSH and updates via read-only commands. If a check needs root, the page reports UNKNOWN instead of guessing. This is not a vulnerability scanner or a compliance report. Right-click a check to copy its fix command.	Secure Boot se lee de las variables EFI; TPM/AppArmor/SELinux/ASLR de sysfs/procfs; cortafuegos, SSH y actualizaciones mediante comandos de solo lectura. Si una comprobación necesita root, la página informa DESCONOCIDO en vez de adivinar. No es un escáner de vulnerabilidades ni un informe de cumplimiento. Haz clic derecho en una comprobación para copiar su comando de corrección.
+USED = TOTAL − AVAILABLE. AVAILABLE is OSHI memory available (MemAvailable on Linux): memory the kernel estimates can be reclaimed for new workloads. Cached pages are reclaimable and may appear as used. All values are GiB; on Linux free/cached/buffers and PSI are extras from /proc. On Windows/macOS those extras are N/A.	USADO = TOTAL − DISPONIBLE. DISPONIBLE es la memoria disponible de OSHI (MemAvailable en Linux): memoria que el kernel estima recuperable para nuevas cargas. Las páginas en caché son recuperables y pueden aparecer como usadas. Todos los valores son GiB; en Linux free/cached/buffers y PSI son extras de /proc. En Windows/macOS esos extras son N/D.
+Some = at least one task stalled. Full = every task stalled. Higher is worse.	Algo = al menos una tarea bloqueada. Total = todas las tareas bloqueadas. Más alto es peor.
+/proc/pressure/memory is not available on this system.	/proc/pressure/memory no está disponible en este sistema.
+Filesystem usage comes from the root FileStore. Read/write rates are deltas of OSHI HWDiskStore counters. SMART health is not queried here: reading it normally needs udisks/polkit or elevated privileges, so the app does not fake a PASS/FAIL.	El uso del sistema de archivos viene del FileStore raíz. Las tasas de lectura/escritura son deltas de los contadores OSHI HWDiskStore. La salud SMART no se consulta aquí: normalmente requiere udisks/polkit o privilegios, así que la app no inventa APTO/FALLO.
+Busy is the share of the interval the device had I/O in flight.	Ocupado es la fracción del intervalo con E/S en vuelo.
+OSHI does not expose I/O counters for this device.	OSHI no expone contadores de E/S para este dispositivo.
+RX/TX rates are deltas of OSHI NetworkIF counters. Link speed comes from OSHI and is N/A on some Wi-Fi drivers. Errors and drops are cumulative since boot, not per interval.	Las tasas RX/TX son deltas de los contadores OSHI NetworkIF. La velocidad de enlace viene de OSHI y es N/D en algunos drivers Wi-Fi. Errores y descartes son acumulados desde el arranque, no por intervalo.
+CPU is the delta of /proc/<pid>/stat utime+stime between process samples; 100% is one logical core and values above 100% mean multiple threads are busy. RSS is resident memory and may double-count shared pages. State letters: R running, S sleeping, D uninterruptible, Z zombie, T stopped, I idle. Right-click a process to end it.	La CPU es el delta de /proc/<pid>/stat utime+stime entre muestras; 100% es un núcleo lógico y valores superiores significan varios hilos ocupados. RSS es memoria residente y puede contar páginas compartidas dos veces. Letras de estado: R ejecutando, S durmiendo, D ininterrumpible, Z zombi, T detenido, I inactivo. Haz clic derecho en un proceso para terminarlo.
+Temperatures, fans, voltages and sensor loads from jSensors / OSHI.	Temperaturas, ventiladores, voltajes y cargas de jSensors / OSHI.
+jSensors provides package/core/GPU/disk/motherboard sensors when the platform exposes them; OSHI is used as a fallback for CPU temperature, fan and voltage. The app does not infer missing sensors: an absent reading stays N/A. Readouts are sampled every 2 s and are not calibrated against a lab thermometer.	jSensors proporciona sensores de paquete/núcleo/GPU/disco/placa cuando la plataforma los expone; OSHI se usa como respaldo para temperatura, ventilador y voltaje. La app no infiere sensores ausentes: una lectura ausente sigue siendo N/D. Las lecturas se muestrean cada 2 s y no están calibradas con un termómetro de laboratorio.
+Operating system, kernel, Java runtime, services and installed applications.	Sistema operativo, kernel, entorno Java, servicios y aplicaciones instaladas.
+Services and installed applications come from OSHI where the platform exposes them. On Linux, package-manager data is not mixed in. An empty list means the platform did not report it, not that the system has no services or applications.	Los servicios y aplicaciones instaladas vienen de OSHI cuando la plataforma los expone. En Linux no se mezclan datos del gestor de paquetes. Una lista vacía significa que la plataforma no lo reportó, no que no haya servicios o aplicaciones.
+This page diagnoses the application and its collector, not the whole OS. Warnings are intentionally kept verbatim so missing sensors, permissions or platform features are visible; no warning is converted into a fake value. Data freshness is measured against the snapshot timestamp.	Esta página diagnostica la aplicación y su colector, no todo el SO. Los avisos se conservan literalmente para que se vean sensores, permisos o funciones ausentes; ningún aviso se convierte en un valor falso. La frescura se mide contra la marca de tiempo de la instantánea.
+Secure Boot	Arranque seguro
+TPM	TPM
+Firewall	Cortafuegos
+SSH daemon	Demonio SSH
+AppArmor	AppArmor
+SELinux	SELinux
+ASLR	ASLR
+Disk encryption	Cifrado de disco
+Pending updates	Actualizaciones pendientes
+enabled	activado
+disabled (hardening gap)	desactivado (mejora de seguridad)
+tpm0 not present	tpm0 no presente
+firewall unit active	unidad de cortafuegos activa
+no listener on port 22	sin listener en el puerto 22
+full randomization	aleatorización completa
+root dm device UUID is CRYPT	UUID del dispositivo dm raíz es CRYPT
+no updates reported	sin actualizaciones reportadas
+not mounted or not present	no montado o no presente
+enforcing	aplicando
+permissive	permisivo
+module not exposed	módulo no expuesto
+no readable firewall backend	sin backend de cortafuegos legible
+root is not encrypted	la raíz no está cifrada
+root device could not be inspected	no se pudo inspeccionar el dispositivo raíz
+root backing device not resolved	no se resolvió el dispositivo raíz
+SSH is not active	SSH no está activo
+OpenSSH not installed	OpenSSH no instalado
+SSH listener/socket is active; review exposure	listener/socket SSH activo; revisar exposición
+could not determine SSH units	no se pudieron determinar las unidades SSH
+ufw active	ufw activo
+firewalld active	firewalld activo
+firewall installed but not active	cortafuegos instalado pero inactivo
+SYSTEM HEALTH	SALUD DEL SISTEMA
+VERNIER / LIVE	VERNIER / EN VIVO
+SYSTEM LEDGER	REGISTRO DEL SISTEMA
+TICK 	TICK 
+Open Security (F9)	Abrir Seguridad (F9)
+Open CPU (F2)	Abrir CPU (F2)
+Open Diagnostics (F10)	Abrir Diagnóstico (F10)
+memory unavailable	memoria no disponible
+storage unavailable	almacenamiento no disponible
+temperature unavailable	temperatura no disponible
+not available	no disponible
+not reported	no reportado
+SWAP	SWAP
+RUNNING	EJECUTANDO
+SLEEPING	DURMIENDO
+THREADS	HILOS
+PID	PID
+NAME	NOMBRE
+STATE	ESTADO
+USER	USUARIO
+ERRORS / DROPS	ERRORES / DESCARTES
+KERNEL	KERNEL
+ARCH	ARQUITECTURA
+JAVA	JAVA
+JAVA HOME	RUTA DE JAVA
+SERVICES	SERVICIOS
+JAVA / OS	JAVA / SO
+mock backend	backend simulado
+real backend	backend real
+SELF-CHECK	AUTOCONTROL
+COLLECTOR	COLECTOR
+WARNINGS	AVISOS
+PERFORMANCE	RENDIMIENTO
+PERFORMANCE / MEM / DISK / NET	RENDIMIENTO / MEM / DISCO / RED
+CHECKING…	COMPROBANDO…
+CHECKED 	COMPROBADO 
+PASS WITH GAPS	APTO CON HUECOS
+Review security gaps (F9)	Revisar huecos de seguridad (F9)
+unknown / N/A	desconocido / N/D
+NOMINAL	NOMINAL
+WATCH	VIGILAR
+DEGRADED	DEGRADADO
+CRITICAL	CRÍTICO
+N/A	N/D
+STOPPED	DETENIDO
+ZOMBIE	ZOMBIE
+FAN	VENTILADOR
+TEMPERATURE	TEMPERATURA
+WAITING	EN ESPERA
+PRIVACY MODE	MODO PRIVACIDAD
+stopped	detenido
+Open Memory (F3)	Abrir Memoria (F3)
+Open Storage (F4)	Abrir Almacenamiento (F4)
+Open Sensors (F6)	Abrir Sensores (F6)
+Process state filter	Filtro de estado del proceso
+Sensor kind filter	Filtro de tipo de sensor
+Filter processes by PID, name, user or command	Filtrar procesos por PID, nombre, usuario o comando
+CPU temperature unavailable	Temperatura de CPU no disponible
+• software: collecting	• software: recopilando
+• security: collecting	• seguridad: recopilando
+• software: refreshing	• software: actualizando
+• security: refreshing	• seguridad: actualizando
+Next: open Security, review the failing check, apply the fix in the OS, then Recheck.	Siguiente: abre Seguridad, revisa la comprobación fallida, aplica la corrección en el SO y recomprueba.
+Next: check which gaps apply to this machine, enable missing protections if needed, then Recheck.	Siguiente: comprueba qué huecos aplican a este equipo, activa las protecciones que falten si hace falta y recomprueba.
+Next: open Security and review the warning, then Recheck.	Siguiente: abre Seguridad y revisa el aviso, luego recomprueba.
+Next: identify the busiest workload on CPU, then recheck after closing it.	Siguiente: identifica la carga de CPU más pesada y recomprueba tras cerrarla.
+Next: check the top memory consumers and close unneeded apps if pressure persists.	Siguiente: revisa los mayores consumidores de memoria y cierra aplicaciones innecesarias si persiste la presión.
+Next: check large consumers or archives on the root filesystem, then recheck free space.	Siguiente: revisa grandes consumidores o archivos en la raíz y recomprueba el espacio libre.
+Next: check dust/airflow and sustained load, then recheck temperatures.	Siguiente: revisa polvo/ventilación y carga sostenida, luego recomprueba las temperaturas.
+Next: open Diagnostics and read the collector warning.	Siguiente: abre Diagnóstico y lee el aviso del colector.
+Data: snapshot is 30 s old	Datos: la instantánea tiene 30 s de antigüedad
+ALL	TODO
+OTHER	OTRO
+collecting	recopilando
+TEMP N/A / UPTIME 	TEMP N/D / ACTIVIDAD 
+Cached (reclaimable)	Caché (recuperable)
+disk sensor	sensor del disco
+read / write MB/s	lectura / escritura MB/s
+(recovered)	(recuperado)
+% of memory	% de memoria
+no swap	sin swap
+Performance Normal	Rendimiento Normal
+Performance Watch	Rendimiento Vigilar
+Performance Degraded	Rendimiento Degradado
+Performance Critical	Rendimiento Crítico
+Performance Unknown	Rendimiento Desconocido
+Security No issues	Seguridad Sin problemas
+Security Gaps to review	Seguridad Huecos por revisar
+Security Review	Seguridad Revisar
+Security Act now	Seguridad Actuar ahora
+Security Unknown	Seguridad Desconocida
+Data Up to date	Datos Al día
+Data Partial	Datos Parciales
+Data Stale	Datos Obsoletos
+Data Error	Datos Con error
+Data Loading	Datos Cargando
+Data Unknown	Datos Desconocidos
+SYSTEM	SISTEMA
+Performance	Rendimiento
+Security	Seguridad
+Data	Datos
+All systems nominal.	Todo nominal.
+Mostly healthy. A few things to review.	En general bien. Algunas cosas por revisar.
+Performance needs attention.	El rendimiento necesita atención.
+Action needed in Security.	Acción necesaria en Seguridad.
+Data unavailable.	Datos no disponibles.
+Collecting data…	Recopilando datos…
+Search processes…	Buscar procesos…
+Mostly healthy. 1 thing to review.	En general bien. 1 cosa por revisar.
+Performance and data are nominal.	El rendimiento y los datos son nominales.
+Performance is nominal.	El rendimiento es nominal.
+Performance is worth watching.	El rendimiento merece vigilancia.
+Performance data is not available yet.	Aún no hay datos de rendimiento.
+Security looks good.	La seguridad está bien.
+Security has hardening gaps worth a minute of your time.	La seguridad tiene huecos de endurecimiento que merecen un minuto.
+Security needs a closer look.	La seguridad necesita una revisión más cercana.
+Security needs action now.	La seguridad necesita acción ahora.
+Security checks have not run yet.	Las comprobaciones de seguridad aún no se han ejecutado.
+Data collection failed.	La recopilación de datos ha fallado.
+Data is up to date.	Los datos están actualizados.
+Data is partial right now.	Los datos están parciales ahora mismo.
+Data may be stale.	Los datos pueden estar desactualizados.
+Memory	Memoria
+Network	Red
+not present in demo	no presente en la demo
+root is a crypt device	la raíz es un dispositivo crypt
+tpm0 present; enabled/owned state not verified	TPM presente; estado habilitado/apropiado sin verificar
+EFI variables are not exposed	variables EFI no expuestas
+SecureBoot variable not readable	variable SecureBoot no legible
+SSH process/listener is active; review exposure	proceso/escucha SSH activo; revisa la exposición
+root device has a crypt ancestor	el dispositivo raíz tiene un ancestro crypt
+package manager not supported	gestor de paquetes no soportado
+no TPM reported by this platform	esta plataforma no reporta TPM
+not applicable on this platform	no aplicable en esta plataforma
+Pause	Pausar
+Resume	Continuar
+TRANSFERRED	TRANSFERIDO
+LINK	ENLACE
+PROCESSES	PROCESOS
+VENDOR	PROVEEDOR
+INVENTORY	INVENTARIO
+disabled	desactivado
+partial randomization	aleatorización parcial
+enabled in config but unit is not active	habilitado en la configuración pero la unidad no está activa
+apt list --upgradable failed	apt list --upgradable falló
+dnf check-update failed	dnf check-update falló
+dnf check-update output not parsed	salida de dnf check-update no analizada
+pacman -Qu timed out	pacman -Qu agotó el tiempo
+pacman -Qu failed	pacman -Qu falló
+Not enough data yet.	Aún no hay datos suficientes.
+Security checks are not applicable on this platform.	Las comprobaciones de seguridad no son aplicables en esta plataforma.
+Limited data available.	Datos limitados disponibles.
+fallback	automático
+override	manual
+system-property	propiedad del sistema
+override-invalid	manual (no válido)
+hyprland	Hyprland
+xft-dpi	Xft DPI
+CHARGING	CARGANDO
+DISCHARGING	DESCARGANDO
+expected	esperado
+Operating system, kernel, Java runtime and packages.	Sistema operativo, kernel, runtime Java y paquetes.
+Package counts come from pacman where available; pending updates are probed via pacman, apt or dnf (see Security). An unknown value means the probe could not read it, not that it is zero.	Los conteos de paquetes vienen de pacman cuando está disponible; las actualizaciones pendientes se sondean vía pacman, apt o dnf (ver Seguridad). Un valor desconocido significa que la sonda no pudo leerlo, no que sea cero.
+free	libres
+End process	Terminar proceso
+LIVE	EN VIVO
+Temperature from jSensors. SMART health: N/A (not queried without privileges).	Temperatura de jSensors. Salud SMART: N/D (no consultada sin privilegios).
+Temperature: N/A. SMART health: N/A (not queried without privileges).	Temperatura: N/D. Salud SMART: N/D (no consultada sin privilegios).

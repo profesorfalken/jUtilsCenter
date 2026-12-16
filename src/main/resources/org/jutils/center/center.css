@@ -1,0 +1,1009 @@
+.root {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 11px;
+}
+
+.shell-root {
+    -fx-background-color: -t-bg;
+}
+
+.shell {
+    -fx-background-color: -t-bg;
+}
+
+.scanlines {
+    -fx-background-image: url("scanlines.png");
+    -fx-background-repeat: repeat;
+    -fx-background-size: 4px 4px;
+    -fx-opacity: 0;
+}
+
+.vignette {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 75%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+    -fx-opacity: 0;
+}
+
+.nav {
+    -fx-background-color: -t-nav;
+    -fx-border-color: transparent -t-line transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-pref-width: 84px;
+}
+
+.brand {
+    -fx-padding: 16 6 14 6;
+}
+
+.brand-title {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 26px;
+}
+
+.brand-sub {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 10 2 10 2;
+    -fx-alignment: CENTER_LEFT;
+    -fx-max-width: 999px;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: -t-hover;
+}
+
+.nav-active {
+    -fx-background-color: -t-active;
+}
+
+.nav-num {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.nav-label {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 11.5px;
+}
+
+.nav-active .nav-num,
+.nav-active .nav-label {
+    -fx-text-fill: -t-accent-text;
+}
+
+.topbar {
+    -fx-background-color: -t-top;
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 6 20 6 20;
+    -fx-pref-height: 54px;
+    -fx-min-height: 54px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.page-title {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 38px;
+}
+
+.page-sub {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.chip {
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+    -fx-padding: 3 8 3 8;
+}
+
+.theme-select {
+    -fx-background-color: transparent;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-text-fill: -t-accent-text;
+    -fx-font-size: 11px;
+    -fx-padding: 0;
+}
+
+.theme-select .list-cell {
+    -fx-background-color: -t-top;
+    -fx-text-fill: -t-accent-text;
+    -fx-font-size: 11px;
+    -fx-padding: 4 8 4 8;
+}
+
+.theme-select .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.theme-select .arrow {
+    -fx-background-color: -t-accent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -t-top;
+    -fx-border-color: -t-line;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: -t-top;
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 8px;
+    -fx-padding: 4 8 4 8;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: -t-hover;
+    -fx-text-fill: -t-accent;
+}
+
+.clock {
+    -fx-font-family: "VT323";
+    -fx-font-size: 20px;
+    -fx-text-fill: -t-fg;
+}
+
+.page {
+    -fx-padding: 24;
+}
+
+.card {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-padding: 16;
+}
+
+.card-head {
+    -fx-padding: 0 0 8 0;
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.card-index {
+    -fx-text-fill: -t-accent-text;
+    -fx-font-size: 9px;
+}
+
+.card-title {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.card-unit {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.metric {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 44px;
+}
+
+.metric-unit {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.micro {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.mono {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 10px;
+}
+
+.section-title {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 13px;
+}
+
+.bar {
+    -fx-pref-height: 8px;
+}
+
+.bar > .track {
+    -fx-background-color: -t-track;
+    -fx-background-radius: 0;
+}
+
+.bar > .bar {
+    -fx-background-color: -t-accent;
+    -fx-background-radius: 0;
+}
+
+.statusbar {
+    -fx-background-color: -t-nav;
+    -fx-border-color: -t-line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 16 0 16;
+    -fx-pref-height: 32px;
+    -fx-min-height: 32px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.status-text {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.btn {
+    -fx-background-color: transparent;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-text-fill: -t-accent-text;
+    -fx-font-size: 9.5px;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+
+.btn:hover {
+    -fx-background-color: -t-hover;
+}
+
+.crt-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+    -fx-padding: 3 8 3 8;
+}
+
+.crt-toggle:selected {
+    -fx-background-color: -t-hover;
+    -fx-border-color: -t-accent;
+    -fx-text-fill: -t-accent-text;
+}
+
+.placeholder {
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-border-style: dashed;
+    -fx-padding: 18;
+}
+
+.placeholder-title {
+    -fx-text-fill: -t-accent-text;
+    -fx-font-size: 13.5px;
+}
+
+.kv-key {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.kv-val {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 10px;
+}
+
+.rule {
+    -fx-background-color: -t-line;
+    -fx-min-height: 1px;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+}
+
+.shell-root.crt-off .scanlines,
+.shell-root.crt-off .vignette {
+    -fx-opacity: 0;
+}
+
+.shell-root.crt-off .metric,
+.shell-root.crt-off .page-title,
+.shell-root.crt-off .brand-title {
+    -fx-effect: null;
+}
+
+.page-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.page-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+}
+
+.page-scroll .scroll-bar:vertical .track {
+    -fx-background-color: -t-track;
+}
+
+.page-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: -t-muted;
+    -fx-background-radius: 0;
+}
+
+.compact-nav .brand {
+    -fx-padding: 18 0 18 10;
+}
+
+.shell-root.compact-nav .brand-title {
+    -fx-font-size: 20px;
+}
+
+.compact-nav .nav-item {
+    -fx-padding: 9 0 9 10;
+}
+
+.compact-nav .nav-num {
+    -fx-font-size: 26px;
+}
+
+.compact-nav .nav {
+    -fx-pref-width: 64px;
+    -fx-min-width: 64px;
+    -fx-max-width: 64px;
+}
+
+
+.nav-item:focused,
+.btn:focused,
+.crt-toggle:focused,
+.theme-select:focused {
+    -fx-border-color: -t-accent;
+    -fx-border-width: 2px;
+    -fx-border-insets: -2px;
+}
+
+.shell-root.crt-off .micro,
+.shell-root.crt-off .kv-key,
+.shell-root.crt-off .card-title,
+.shell-root.crt-off .status-text,
+.shell-root.crt-off .brand-sub {
+    -fx-text-fill: -t-fg;
+}
+
+/* Live telemetry hero */
+.telemetry {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-padding: 12;
+    -fx-background-radius: 0;
+}
+
+.telemetry-visual {
+    -fx-background-color: transparent;
+    -fx-min-height: 300px;
+    -fx-pref-height: 300px;
+}
+
+.telemetry-side {
+    -fx-padding: 4 2 2 2;
+}
+
+.telemetry-title {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 23px;
+}
+
+.telemetry-sub {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.live-row {
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 5 0 5 0;
+}
+
+.live-label {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.live-value {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 23px;
+}
+
+.live-unit {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+
+
+
+
+
+.loading-banner {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-accent;
+    -fx-border-width: 1px;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(59, 255, 106, 0.18), 16, 0.2, 0, 0);
+}
+
+.loading-title {
+    -fx-text-fill: -t-accent-text;
+    -fx-font-family: "VT323";
+    -fx-font-size: 22px;
+}
+
+.loading-sub {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}/* CPU page */
+.cpu-live-title {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 25px;
+}
+
+.cpu-model {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 14px;
+}
+
+.cpu-meta-key {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.cpu-meta-val {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 12px;
+}
+
+.core-card {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-padding: 9 10 9 10;
+}
+
+.core-index {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.core-state {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8px;
+}
+
+.core-load {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 27px;
+}
+
+.core-detail {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}
+
+.core-ok .core-state {
+    -fx-text-fill: -t-fg;
+}
+
+.core-warn {
+    -fx-border-color: -t-accent;
+}
+
+.core-warn .core-state {
+    -fx-text-fill: -t-accent-text;
+}
+
+.core-hot {
+    -fx-border-color: -t-danger;
+}
+
+.core-hot .core-state {
+    -fx-text-fill: -t-danger;
+}
+
+.cpu-history {
+    -fx-min-width: 430px;
+    -fx-min-height: 340px;
+}
+
+.cpu-processes {
+    -fx-min-width: 430px;
+    -fx-min-height: 340px;
+}
+
+.process-header {
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 6 0;
+}
+
+.process-row {
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 7 0 7 0;
+}
+
+.process-pid,
+.process-name,
+.process-value {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 9.5px;
+}
+
+.process-pid {
+    -fx-text-fill: -t-muted;
+}
+
+.process-header .process-pid,
+.process-header .process-name,
+.process-header .process-value {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 8.5px;
+}.status-band {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-padding: 11 14 11 14;
+}
+
+.status-level {
+    -fx-font-family: "VT323";
+    -fx-font-size: 24px;
+    -fx-text-fill: -t-fg;
+}
+
+.status-summary {
+    -fx-text-fill: -t-fg;
+    -fx-font-size: 10px;
+}
+
+.status-reasons {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.band-nominal {
+    -fx-border-color: -t-line;
+}
+
+.band-watch {
+    -fx-border-color: -t-accent;
+}
+
+.band-degraded {
+    -fx-border-color: -t-accent;
+}
+
+.band-critical {
+    -fx-border-color: -t-danger;
+}
+
+.band-unknown {
+    -fx-border-color: -t-line;
+}
+
+.status-nominal {
+    -fx-text-fill: -t-ok;
+}
+
+.status-watch,
+.status-degraded {
+    -fx-text-fill: -t-accent-text;
+}
+
+.status-critical {
+    -fx-text-fill: -t-danger;
+}
+
+.status-unknown {
+    -fx-text-fill: -t-muted;
+}.process-table {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-table-cell-border-color: -t-line;
+    -fx-padding: 0;
+}
+
+.process-table .column-header-background,
+.process-table .column-header,
+.process-table .filler {
+    -fx-background-color: -t-surface;
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.process-table .column-header .label {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.process-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-pref-height: 24px;
+}
+
+.process-table .table-row-cell:odd {
+    -fx-background-color: -t-hover;
+}
+
+.process-table .table-row-cell:selected {
+    -fx-background-color: -t-hover;
+}
+
+.process-table .table-cell {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 9.5px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 7 0 7;
+}
+
+.process-table .scroll-bar:vertical,
+.process-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.process-search,
+.process-filter {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-text-fill: -t-fg;
+    -fx-prompt-text-fill: -t-muted;
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 10px;
+    -fx-padding: 5 8 5 8;
+}
+
+.process-stat {
+    -fx-text-fill: -t-fg;
+    -fx-font-family: "VT323";
+    -fx-font-size: 24px;
+}
+
+.security-pass {
+    -fx-text-fill: -t-ok;
+}
+
+.security-warn {
+    -fx-text-fill: -t-accent-text;
+}
+
+.security-unknown {
+    -fx-text-fill: -t-muted;
+}
+
+.security-fail {
+    -fx-text-fill: -t-danger;
+}
+
+.data-banner {
+    -fx-padding: 7 14 7 14;
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 10px;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-banner-error {
+    -fx-background-color: rgba(201, 79, 43, 0.14);
+    -fx-text-fill: -t-danger;
+    -fx-border-color: -t-danger;
+}
+
+.data-banner-stale {
+    -fx-background-color: rgba(201, 79, 43, 0.08);
+    -fx-text-fill: -t-accent;
+    -fx-border-color: -t-accent;
+}
+
+.verdict-strip {
+    -fx-background-color: -t-surface;
+    -fx-border-color: -t-line;
+    -fx-border-width: 1px;
+    -fx-padding: 10 14 10 14;
+}
+
+.verdict-chip {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 9px;
+    -fx-border-width: 1px;
+    -fx-border-color: -t-line;
+    -fx-padding: 3 7 3 7;
+}
+
+.verdict-detail {
+    -fx-text-fill: -t-muted;
+    -fx-font-size: 9px;
+}
+
+.verdict-pass {
+    -fx-text-fill: -t-ok;
+}
+
+.verdict-warn {
+    -fx-text-fill: -t-accent-text;
+}
+
+.verdict-fail {
+    -fx-text-fill: -t-danger;
+}
+
+.verdict-unknown {
+    -fx-text-fill: -t-muted;
+}
+
+.nav-alert .nav-num {
+    -fx-text-fill: -t-danger;
+}
+
+.core-unknown .core-state {
+    -fx-text-fill: -t-muted;
+}
+
+.process-table .table-cell.security-pass {
+    -fx-text-fill: -t-ok;
+}
+
+.process-table .table-cell.security-warn,
+.process-table .table-cell.security-unknown {
+    -fx-text-fill: -t-accent;
+}
+
+.process-table .table-cell.security-fail {
+    -fx-text-fill: -t-danger;
+}
+
+.process-table .table-row-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.process-table .table-row-cell:selected {
+    -fx-background-color: -t-line;
+}
+
+.process-search:focused,
+.process-filter:focused,
+.process-table:focused {
+    -fx-border-color: -t-accent;
+    -fx-border-width: 1px;
+}
+
+.nav-review .nav-num {
+    -fx-text-fill: -t-accent;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+}
+
+/* Accessibility floor: keep functional text readable at 125% scale. */
+.micro,
+.card-title,
+.card-unit,
+.core-detail,
+.core-state,
+.brand-sub,
+.nav-label,
+.status-summary,
+.status-reasons {
+    -fx-font-size: 10px;
+}
+
+.process-table .table-cell {
+    -fx-font-size: 10.5px;
+}
+
+.kpi-row {
+    -fx-pref-width: 100%;
+}
+
+.button:focused,
+.toggle-button:focused,
+.text-field:focused,
+.combo-box:focused,
+.table-view:focused,
+.nav-item:focused {
+    -fx-border-color: -t-accent;
+    -fx-border-width: 1px;
+}
+
+.page-sub,
+.chip,
+.card-index,
+.metric-unit,
+.telemetry-sub,
+.live-label,
+.live-unit,
+.cpu-meta-key,
+.core-index,
+.nav-num,
+.status-text,
+.theme-select,
+.verdict-chip,
+.verdict-detail {
+    -fx-font-size: 10px;
+}.pressure-note {
+    -fx-text-fill: -t-muted;
+}
+
+.verdict-headline {
+    -fx-font-family: "Barlow";
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -t-fg;
+}
+
+.axis-bar {
+    -fx-background-color: transparent;
+}
+
+.axis-bar > .track {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 999px;
+}
+
+.axis-bar > .bar {
+    -fx-background-color: #93A3B4;
+    -fx-background-radius: 999px;
+}
+
+.axis-bar.verdict-pass > .bar {
+    -fx-background-color: #3ECF8E;
+}
+
+.axis-bar.verdict-warn > .bar {
+    -fx-background-color: #FFB224;
+}
+
+.axis-bar.verdict-fail > .bar {
+    -fx-background-color: #FF5C5C;
+}
+
+.axis-bar.verdict-unknown > .bar {
+    -fx-background-color: #93A3B4;
+}
+
+.nav-num {
+    -fx-font-size: 40px;
+}
+
+.nav-key {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 8.5px;
+    -fx-text-fill: -t-muted;
+}
+
+.metric-card:focused {
+    -fx-border-color: -t-accent;
+    -fx-border-width: 2px;
+}
+
+.posture-seg {
+    -fx-background-radius: 999px;
+}
+
+.group-tabs {
+    -fx-padding: 0 0 10 0;
+    -fx-border-color: transparent transparent -t-line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.group-tab {
+    -fx-background-radius: 999px;
+    -fx-padding: 7 16 7 16;
+    -fx-font-size: 11px;
+}
+
+.group-tab:selected {
+    -fx-background-color: -t-active;
+    -fx-border-color: -t-accent;
+    -fx-text-fill: -t-accent-text;
+    -fx-font-weight: bold;
+}
+.nav-label {
+    -fx-font-size: 9px;
+}
+.nav-item:focused {
+    -fx-border-color: transparent;
+    -fx-border-insets: 0px;
+    -fx-background-color: -t-hover;
+}
+
+.process-table .table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.core-card .bar {
+    -fx-pref-height: 12px;
+}
+
+.top-bar {
+    -fx-pref-height: 12px;
+}
+
+.micro {
+    -fx-font-size: 11px;
+}
+
+.verdict-detail {
+    -fx-fill: -t-muted;
+}
+.verdict-headline {
+    -fx-fill: -t-fg;
+}
+
+/* Legibility floor: secondary text must stay readable at 1.0 scale. */
+.root {
+    -fx-font-size: 13px;
+}
+.micro,
+.card-title,
+.core-detail,
+.core-state,
+.status-summary,
+.status-reasons {
+    -fx-font-size: 12px;
+}
+.card-unit,
+.metric-unit,
+.kv-key,
+.card-index,
+.brand-sub,
+.page-sub {
+    -fx-font-size: 11.5px;
+}
+.mono,
+.kv-val {
+    -fx-font-size: 13px;
+}
+.btn,
+.combo-box,
+.text-field {
+    -fx-font-size: 12.5px;
+}
+.nav-label,
+.theme-command .nav-label,
+.theme-signal .nav-label {
+    -fx-font-size: 11px;
+}
+.process-table .table-cell,
+.table-view .table-cell {
+    -fx-font-size: 12.5px;
+}
+.table-view .column-header .label {
+    -fx-font-size: 11.5px;
+}
+.micro {
+    -fx-fill: -t-muted;
+}
+.section-title {
+    -fx-fill: -t-fg;
+}
+.mono {
+    -fx-fill: -t-fg;
+}

@@ -1,0 +1,30 @@
+Corresponding source / source offer for bundled copyleft components
+==================================================================
+
+This binary distribution includes notices for GPLv2+Classpath-Exception,
+LGPL 2.1 and MPL 2.0 components. The corresponding upstream sources are
+publicly available at the locations below; this file is the written
+source offer accompanying this app-image for those components. A public
+release must keep this file in lib/app/legal and must be reviewed by a
+lawyer before distribution.
+
+JavaFX / OpenJFX (GPLv2 with Classpath Exception)
+  https://github.com/openjdk/jfx
+  Release sources: https://openjfx.io/
+  Notices included: JavaFX-GPLv2-CE.txt, JavaFX-ADDITIONAL_LICENSE_INFO.txt
+
+libsensors (LGPL 2.1, bundled inside the jSensors jar for Linux)
+  https://github.com/lm-sensors/lm-sensors
+  Notice included: libsensors-LGPL-2.1.txt
+
+jSensors Windows native libraries (MPL 2.0 notice bundled by jSensors)
+  https://github.com/profesorfalken/jSensors
+  Notice included: jSensors-Windows-MPL-2.0.txt
+
+jUtils Center itself (Apache License 2.0)
+  Source is provided with this repository/distribution as LICENSE and
+  NOTICE describe. Third-party notices: THIRD_PARTY_NOTICES.md.
+
+Note: including this offer does not replace legal review of the exact
+binary distribution, relinking requirements, or trademark clearance for
+the retired working names WOPR and Vernier (not used by the shipped COMMAND/SIGNAL themes).

@@ -1,0 +1,140 @@
+.theme-command {
+    -t-bg: #0B0F14;
+    -t-nav: #0E141B;
+    -t-top: #0E141B;
+    -t-surface: #12181F;
+    -t-line: #232E3A;
+    -t-fg: #E8EEF4;
+    -t-muted: #93A3B4;
+    -t-accent: #FF8A3D;
+    -t-accent-text: #FF9E5C;
+    -t-hover: #182129;
+    -t-active: #182129;
+    -t-track: #1B2530;
+    -t-danger: #FF5C5C;
+    -t-ok: #3ECF8E;
+}
+
+.theme-command .shell {
+    -fx-background-image: none;
+}
+
+.theme-command .scanlines,
+.theme-command .vignette {
+    -fx-opacity: 0;
+}
+
+.theme-command .page-title {
+    -fx-font-family: "Barlow";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.theme-command .page-sub {
+    -fx-font-size: 11px;
+}
+
+.theme-command .metric {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.theme-command .brand-title {
+    -fx-font-family: "Barlow";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.theme-command .brand-sub {
+    -fx-font-size: 10px;
+}
+
+.theme-command .card {
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(one-pass-box, transparent, 0, 0, 0, 0);
+}
+
+.theme-command .placeholder {
+    -fx-border-style: dashed;
+}
+
+.theme-command .clock {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 16px;
+}
+
+/* Command Deck: icon rail, verdict hero and core heatmap */
+.theme-command .nav-item {
+    -fx-background-radius: 14px;
+    -fx-padding: 9px 4px 8px 4px;
+    -fx-border-color: transparent;
+    -fx-border-width: 2px;
+}
+.theme-command .nav-item.nav-active {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent transparent #FF8A3D;
+}
+.theme-command .nav-num {
+    -fx-font-size: 40px;
+    -fx-text-fill: -t-muted;
+}
+.theme-command .nav-label {
+    -fx-font-size: 9px;
+}
+.theme-command .nav-active .nav-num {
+    -fx-text-fill: -t-accent;
+}
+.theme-command .verdict-strip {
+    -fx-padding: 20px 22px;
+    -fx-background-radius: 20px;
+}
+.theme-command .verdict-chip {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 12px;
+    -fx-background-radius: 999px;
+}
+.theme-command .verdict-detail {
+    -fx-font-size: 15px;
+}
+.theme-command .btn-primary {
+    -fx-background-color: linear-gradient(to right, #FF8A3D, #FF6B3D);
+    -fx-text-fill: #16100B;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999px;
+    -fx-padding: 10px 18px;
+}
+.theme-command .core-ok {
+    -fx-background-color: #123B24;
+}
+.theme-command .core-warn {
+    -fx-background-color: #FFB224;
+    -fx-border-color: #FFB224;
+}
+.theme-command .core-hot {
+    -fx-background-color: #FF8A3D;
+    -fx-border-color: #FF8A3D;
+}
+.theme-command .core-unknown {
+    -fx-background-color: #182129;
+}
+.theme-command .nav-secondary {
+    -fx-opacity: 0.72;
+}
+
+.theme-command .cpu-live-title {
+    -fx-font-family: "Barlow";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.theme-command .brand-tile {
+    -fx-background-color: linear-gradient(to bottom right, #38E1FF, #FF8A3D);
+    -fx-background-radius: 12px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+}
+.theme-command .core-mid {
+    -fx-background-color: #1B4D3A;
+}

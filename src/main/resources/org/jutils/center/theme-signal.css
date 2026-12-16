@@ -1,0 +1,150 @@
+.theme-signal {
+    -t-bg: #050807;
+    -t-nav: #07100B;
+    -t-top: #07100B;
+    -t-surface: #071009;
+    -t-line: #1E3329;
+    -t-fg: #C9E7D2;
+    -t-muted: #5F8A6E;
+    -t-accent: #B6F09C;
+    -t-accent-text: #B6F09C;
+    -t-hover: #0D2417;
+    -t-active: #0D2417;
+    -t-track: #12241A;
+    -t-danger: #FF5C5C;
+    -t-ok: #3ECF8E;
+}
+
+.theme-signal .shell {
+    -fx-background-image: none;
+}
+
+.theme-signal .scanlines,
+.theme-signal .vignette {
+    -fx-opacity: 0;
+}
+
+.theme-signal .page-title {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.theme-signal .page-sub {
+    -fx-font-size: 10px;
+}
+
+.theme-signal .metric {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.theme-signal .brand-title {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.theme-signal .brand-sub {
+    -fx-font-size: 9px;
+}
+
+.theme-signal .card {
+    -fx-background-radius: 0px;
+    -fx-border-radius: 0px;
+    -fx-effect: dropshadow(one-pass-box, transparent, 0, 0, 0, 0);
+}
+
+.theme-signal .nav-item {
+    -fx-background-radius: 0px;
+}
+
+.theme-signal .verdict-chip {
+    -fx-background-radius: 0px;
+    -fx-font-family: "IBM Plex Mono";
+}
+
+.theme-signal .verdict-strip {
+    -fx-background-radius: 0px;
+}
+
+.theme-signal .btn-primary {
+    -fx-background-color: #B6F09C;
+    -fx-text-fill: #050807;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0px;
+    -fx-padding: 10px 18px;
+}
+
+.theme-signal .placeholder {
+    -fx-border-style: dashed;
+}
+
+.theme-signal .clock {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 16px;
+}
+
+.theme-signal .core-ok {
+    -fx-background-color: #123B24;
+}
+
+.theme-signal .core-warn {
+    -fx-background-color: #FFB224;
+    -fx-border-color: #FFB224;
+}
+
+.theme-signal .core-hot {
+    -fx-background-color: #FF8A3D;
+    -fx-border-color: #FF8A3D;
+}
+
+.theme-signal .core-unknown {
+    -fx-background-color: #071009;
+}
+.theme-signal .nav-secondary {
+    -fx-opacity: 0.72;
+}
+.theme-signal .verdict-headline {
+    -fx-font-family: "IBM Plex Mono";
+}
+.theme-signal .axis-bar > .track,
+.theme-signal .axis-bar > .bar {
+    -fx-background-radius: 0px;
+}
+
+.theme-signal .cpu-live-title {
+    -fx-font-family: "IBM Plex Mono";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.theme-signal .brand-tile {
+    -fx-background-color: linear-gradient(to bottom right, #B6F09C, #3ECF8E);
+    -fx-background-radius: 0px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+}
+.theme-signal .core-mid {
+    -fx-background-color: #1E6B3C;
+}
+.theme-signal .posture-seg {
+    -fx-background-radius: 0px;
+}
+.theme-signal .group-tab {
+    -fx-background-radius: 0px;
+}
+.theme-signal .nav-label {
+    -fx-font-size: 9px;
+}
+.theme-signal .nav-item {
+    -fx-padding: 8 2 8 2;
+}
+.theme-signal .nav-item.nav-active {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent transparent -t-accent;
+}
+.theme-signal .nav-label,
+.theme-signal .nav-key {
+    -fx-text-fill: #9DBFA8;
+}
