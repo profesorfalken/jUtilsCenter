@@ -24,9 +24,20 @@ It is self-contained (everything it needs is inside): nothing else
 to install. For now the ready-made package is for **Linux**; on
 Windows and macOS you still need to build from source (below).
 
+## Changelog
+
+### 0.2.0
+
+- Dropped JDK 25 requirement — now runs on **JDK 17+** (LTS)
+- JavaFX lowered from 25 to 21 (compatible with Java 17)
+
+### 0.1.0
+
+- Initial release
+
 ## Build from source
 
-You need **JDK 25 or newer** and **Maven**. Then:
+You need **JDK 17 or newer** and **Maven**. Then:
 
 ```bash
 mvn javafx:run            # start the app in development mode
