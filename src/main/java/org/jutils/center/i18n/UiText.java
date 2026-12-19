@@ -205,11 +205,13 @@ public final class UiText {
                 labeled.setText(translated);
             }
         }
-        if (node instanceof TextField field && field.getPromptText() != null) {
-            String current = field.getPromptText();
-            String translated = t(current);
-            if (!translated.equals(current)) {
-                field.setPromptText(translated);
+        if (node instanceof TextField field) {
+            if (field.getPromptText() != null) {
+                String current = field.getPromptText();
+                String translated = t(current);
+                if (!translated.equals(current)) {
+                    field.setPromptText(translated);
+                }
             }
         }
         if (node instanceof Parent parent) {
