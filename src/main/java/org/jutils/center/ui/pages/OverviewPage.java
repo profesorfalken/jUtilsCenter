@@ -61,6 +61,7 @@ public final class OverviewPage implements PageView {
     private final HBox errorActions;
     private final Label loadingTitle;
     private final Label loadingSub;
+    private Boolean lastStale;
     private final List<Node> content;
     private SystemSnapshot lastSnapshot;
     private MultiSeriesChart chart;
@@ -204,7 +205,14 @@ public final class OverviewPage implements PageView {
 
     @Override
     public void refreshFreshness() {
-        if (lastSnapshot != null) {
+        if (lastSnapshot == null) {
+            return;
+        }
+        double age = lastSnapshot.capturedAt() == null ? -1
+                : java.time.Duration.between(lastSnapshot.capturedAt(), java.time.Instant.now()).toMillis() / 1000.0;
+        boolean stale = age > 6;
+        if (lastStale == null || lastStale != stale) {
+            lastStale = stale;
             verdict.update(lastSnapshot);
         }
     }
@@ -249,6 +257,7 @@ public final class OverviewPage implements PageView {
         }
         errorActions.setVisible(false);
         errorActions.setManaged(false);
+        loadingSpinner.setProgress(loading ? -1 : 0);
         loadingSpinner.setVisible(loading);
         loadingSpinner.setManaged(loading);
         loadingBox.setVisible(loading);
@@ -265,6 +274,7 @@ public final class OverviewPage implements PageView {
                 : Privacy.scrub(message, app != null && app.privacyMode()));
         errorActions.setVisible(true);
         errorActions.setManaged(true);
+        loadingSpinner.setProgress(0);
         loadingSpinner.setVisible(false);
         loadingSpinner.setManaged(false);
         loadingBox.setVisible(true);

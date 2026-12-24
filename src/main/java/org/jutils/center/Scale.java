@@ -96,7 +96,7 @@ public final class Scale {
                 return null;
             }
             Process p = new ProcessBuilder(hyprctl, "monitors").redirectErrorStream(true)
-                    .redirectInput(ProcessBuilder.Redirect.DISCARD).start();
+                    .redirectInput(ProcessBuilder.Redirect.from(new java.io.File("/dev/null"))).start();
             if (!p.waitFor(400, TimeUnit.MILLISECONDS)) {
                 p.destroyForcibly();
                 return null;
@@ -125,7 +125,7 @@ public final class Scale {
                 return null;
             }
             Process p = new ProcessBuilder(xrdb, "-query").redirectErrorStream(true)
-                    .redirectInput(ProcessBuilder.Redirect.DISCARD).start();
+                    .redirectInput(ProcessBuilder.Redirect.from(new java.io.File("/dev/null"))).start();
             if (!p.waitFor(400, TimeUnit.MILLISECONDS)) {
                 p.destroyForcibly();
                 return null;

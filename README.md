@@ -26,6 +26,12 @@ Windows and macOS you still need to build from source (below).
 
 ## Changelog
 
+### 0.3.1
+
+- Lower CPU usage while the app is open: the interface refreshes less often and only redraws what changed
+- The loading spinner now stops animating once data has arrived
+- Fixed automatic screen-scale detection on HiDPI displays
+
 ### 0.3.0
 
 - Faster and more consistent live CPU and memory readings on Linux and Windows, with the previous backend kept as a fallback

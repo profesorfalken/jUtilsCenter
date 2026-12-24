@@ -6,7 +6,7 @@
 
     <groupId>org.jutils</groupId>
     <artifactId>jUtilsCenter</artifactId>
-    <version>0.3.0</version>
+    <version>0.3.1</version>
     <name>jUtils Center</name>
     <description>Centro de control del equipo con temas COMMAND y SIGNAL</description>
 

@@ -35,15 +35,13 @@ import org.jutils.center.ui.pages.GroupPage;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-import javafx.animation.Animation;
-import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
@@ -180,7 +178,9 @@ public class CenterApp extends Application {
     private boolean fullscreen;
     private int autoExit = 0;
     private String viewport;
-    private Timeline clockTimeline;
+    private ScheduledExecutorService clockExecutor;
+    private volatile boolean clockPaused;
+    private String lastBannerState = "";
 
     public static void main(String[] args) {
         System.out.println("MAIN_EPOCH=" + System.currentTimeMillis());
@@ -302,24 +302,28 @@ public class CenterApp extends Application {
         persistSettings = true;
         installShortcuts();
 
-        clockTimeline = new Timeline(new KeyFrame(Duration.seconds(1),
-                e -> {
-                    refreshSourceChip();
-                    if (currentPage != null) {
-                        currentPage.refreshFreshness();
-                        UiText.localize(currentPage.node());
-                    }
-                }));
-        clockTimeline.setCycleCount(Animation.INDEFINITE);
-        clockTimeline.play();
-        stage.iconifiedProperty().addListener((obs, old, iconified) -> {
-            if (clockTimeline != null) {
-                if (iconified) {
-                    clockTimeline.pause();
-                } else {
-                    clockTimeline.play();
-                }
+        clockExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread thread = new Thread(r, "jutils-ui-clock");
+            thread.setDaemon(true);
+            return thread;
+        });
+        clockExecutor.scheduleAtFixedRate(() -> {
+            if (closing || clockPaused) {
+                return;
             }
+            Platform.runLater(() -> {
+                if (closing || clockPaused) {
+                    return;
+                }
+                refreshSourceChip();
+                if (currentPage != null) {
+                    currentPage.refreshFreshness();
+                    UiText.localize(currentPage.node());
+                }
+            });
+        }, 2, 2, TimeUnit.SECONDS);
+        stage.iconifiedProperty().addListener((obs, old, iconified) -> {
+            clockPaused = iconified;
             if (currentPage != null) {
                 if (iconified) {
                     currentPage.onHide();
@@ -443,8 +447,8 @@ public class CenterApp extends Application {
         } else {
             closeCollector(collector);
         }
-        if (clockTimeline != null) {
-            clockTimeline.stop();
+        if (clockExecutor != null) {
+            clockExecutor.shutdownNow();
         }
         if (currentPage != null) {
             currentPage.onHide();
@@ -1101,38 +1105,53 @@ public class CenterApp extends Application {
         }
         boolean stale = false;
         long age = -1;
+        String chipText;
         if (collectorFailed) {
-            sourceChip.setText(I18n.get("app.error"));
+            chipText = I18n.get("app.error");
         } else if (snapshot == null || snapshot.loading()) {
-            sourceChip.setText(I18n.get("app.collecting"));
+            chipText = I18n.get("app.collecting");
         } else if (dataService != null && dataService.paused()) {
-            sourceChip.setText(I18n.get("app.paused"));
+            chipText = I18n.get("app.paused");
         } else if (mockMode) {
-            sourceChip.setText(I18n.get("app.mock"));
+            chipText = I18n.get("app.mock");
         } else {
             age = java.time.Duration.between(snapshot.capturedAt(), java.time.Instant.now()).toMillis();
             boolean pausedByFocus = dataService != null && dataService.paused();
             stale = age > 6_000 && !pausedByFocus;
-            sourceChip.setText(I18n.get(stale ? "app.stale" : "app.live"));
+            chipText = I18n.get(stale ? "app.stale" : "app.live");
         }
+        setTextIfChanged(sourceChip, chipText);
         if (dataBanner != null) {
-            dataBanner.getStyleClass().removeAll("data-banner-error", "data-banner-stale");
+            String state;
+            String bannerText;
             if (collectorFailed) {
-                dataBanner.setText(I18n.get("app.error") + " — " + (lastError.isBlank()
-                        ? I18n.get("app.collectorErrorDetail") : Privacy.scrub(lastError, privacyMode)));
-                dataBanner.getStyleClass().add("data-banner-error");
-                dataBanner.setVisible(true);
-                dataBanner.setManaged(true);
+                state = "error";
+                bannerText = I18n.get("app.error") + " — " + (lastError.isBlank()
+                        ? I18n.get("app.collectorErrorDetail") : Privacy.scrub(lastError, privacyMode));
             } else if (stale) {
-                dataBanner.setText(I18n.get("app.stale") + " — "
-                        + I18n.format("app.staleDetail", age / 1000));
-                dataBanner.getStyleClass().add("data-banner-stale");
-                dataBanner.setVisible(true);
-                dataBanner.setManaged(true);
+                state = "stale";
+                bannerText = I18n.get("app.stale") + " — "
+                        + I18n.format("app.staleDetail", age / 1000);
             } else {
-                dataBanner.setVisible(false);
-                dataBanner.setManaged(false);
+                state = "none";
+                bannerText = "";
             }
+            if (!state.equals(lastBannerState)) {
+                dataBanner.getStyleClass().removeAll("data-banner-error", "data-banner-stale");
+                if ("error".equals(state)) dataBanner.getStyleClass().add("data-banner-error");
+                if ("stale".equals(state)) dataBanner.getStyleClass().add("data-banner-stale");
+                boolean show = !"none".equals(state);
+                dataBanner.setVisible(show);
+                dataBanner.setManaged(show);
+                lastBannerState = state;
+            }
+            setTextIfChanged(dataBanner, bannerText);
+        }
+    }
+
+    private static void setTextIfChanged(Label label, String text) {
+        if (label != null && text != null && !text.equals(label.getText())) {
+            label.setText(text);
         }
     }
 

@@ -8,14 +8,14 @@ public final class CenterBootstrap {
     public static void main(String[] args) {
         for (String arg : args) {
             if ("--help".equals(arg) || "-h".equals(arg)) {
-                System.out.println("jUtils Center 0.3.0");
+                System.out.println("jUtils Center 0.3.1");
                 System.out.println("Usage: jutils-center [--theme=command|signal] [--mock]");
                 System.out.println("                    [--page=overview|cpu|memory|storage|network|sensors|processes|software|security|diagnostics|settings]");
                 System.out.println("                    [--fullscreen] [--scale=1.25] [--auto-exit=0]");
                 return;
             }
             if ("--version".equals(arg)) {
-                System.out.println("jUtils Center 0.3.0");
+                System.out.println("jUtils Center 0.3.1");
                 return;
             }
         }

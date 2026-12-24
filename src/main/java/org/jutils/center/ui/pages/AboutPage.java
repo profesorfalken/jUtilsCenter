@@ -94,7 +94,7 @@ public final class AboutPage implements PageView {
     private static String version() {
         Package pkg = AboutPage.class.getPackage();
         String v = pkg == null ? null : pkg.getImplementationVersion();
-        return v == null || v.isBlank() ? "0.3.0" : v;
+        return v == null || v.isBlank() ? "0.3.1" : v;
     }
 
     private HBox row(String key, Label value) {
