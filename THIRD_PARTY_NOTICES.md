@@ -19,7 +19,7 @@ The full OFL 1.1 texts and copyright notices are vendored in `LICENSES/`.
 ## Real-data libraries
 
 - **OSHI 6.9.3** — Apache License 2.0. Cross-platform live-metrics backend.
-- **jHardware 1.2.0** — Apache License 2.0, Maven Central.
+- **jHardware 1.4.0** — Apache License 2.0, Maven Central.
 - **jSensors 4.0.1** — Apache License 2.0 wrapper; `lib/linux/LICENSE` is **LGPL 2.1** (libsensors) and `lib/win/LICENSE` is **MPL 2.0** for bundled Windows DLLs. Texts in `LICENSES/`.
 - **jProcesses 1.7.0** — Apache License 2.0.
 - **JNA 5.18.1** — Apache License 2.0 / LGPL 2.1 dual license.

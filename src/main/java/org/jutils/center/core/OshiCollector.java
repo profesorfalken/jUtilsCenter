@@ -64,6 +64,7 @@ public final class OshiCollector implements Collector, AutoCloseable {
             Pattern.compile(".*core\\s*#?\\s*(\\d+).*", Pattern.CASE_INSENSITIVE);
 
     private final boolean linux = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("linux");
+    private final JHardwareLiveMetrics jHardwareLive = JHardwareLiveMetrics.create();
     private final SystemInfo systemInfo = new SystemInfo();
     private final HardwareAbstractionLayer hal = systemInfo.getHardware();
     private final OperatingSystem os = systemInfo.getOperatingSystem();
@@ -123,6 +124,7 @@ public final class OshiCollector implements Collector, AutoCloseable {
     private final java.util.concurrent.atomic.AtomicInteger memoryGeneration = new java.util.concurrent.atomic.AtomicInteger();
     private final java.util.concurrent.atomic.AtomicInteger batteryGeneration = new java.util.concurrent.atomic.AtomicInteger();
     private final java.util.concurrent.atomic.AtomicInteger filesystemsGeneration = new java.util.concurrent.atomic.AtomicInteger();
+    private final java.util.concurrent.atomic.AtomicInteger liveGeneration = new java.util.concurrent.atomic.AtomicInteger();
     private final ThreadLocal<java.util.concurrent.atomic.AtomicInteger> sectionGenerationRef = new ThreadLocal<>();
     private final ThreadLocal<Integer> sectionGenerationValue = new ThreadLocal<>();
 
@@ -219,7 +221,9 @@ public final class OshiCollector implements Collector, AutoCloseable {
             processesGeneration.incrementAndGet();
             batteryGeneration.incrementAndGet();
             filesystemsGeneration.incrementAndGet();
+            liveGeneration.incrementAndGet();
         }
+        jHardwareLive.reset();
         ExecutorService oldSection = sectionPool;
         if (!closed) sectionPool = newSectionPool();
         oldSection.shutdownNow();
@@ -350,12 +354,17 @@ public final class OshiCollector implements Collector, AutoCloseable {
                 sensorWarningsNow, sensorsGeneration);
         mergeWarnings(warnings, sensorWarningsNow);
 
+        List<String> liveWarnings = Collections.synchronizedList(new ArrayList<>());
+        JHardwareLiveMetrics.Reading live = jHardwareLive.available()
+                ? section("live-metrics", 600, jHardwareLive::sample, null, liveWarnings, liveGeneration)
+                : null;
+        mergeWarnings(warnings, liveWarnings);
         List<String> cpuWarnings = Collections.synchronizedList(new ArrayList<>());
-        CpuSample cpu = section("cpu", 900, () -> cpuSample(sensors, cpuWarnings),
+        CpuSample cpu = section("cpu", 900, () -> cpuSample(sensors, cpuWarnings, live),
                 new CpuSample(-1, new double[0], new double[0], -1), cpuWarnings, cpuGeneration);
         mergeWarnings(warnings, cpuWarnings);
         List<String> memoryWarnings = Collections.synchronizedList(new ArrayList<>());
-        MemorySample mem = section("memory", 500, () -> memorySample(memoryWarnings),
+        MemorySample mem = section("memory", 500, () -> memorySample(memoryWarnings, live),
                 new MemorySample(-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1),
                 memoryWarnings, memoryGeneration);
         mergeWarnings(warnings, memoryWarnings);
@@ -456,7 +465,7 @@ public final class OshiCollector implements Collector, AutoCloseable {
                 .securityChecks(security)
                 .securityCheckedAt(securityAt > 0 ? Instant.ofEpochMilli(securityAt) : null)
                 .softwareCheckedAt(softwareAt > 0 ? Instant.ofEpochMilli(softwareAt) : null)
-                .collectorName("OSHI 6.9.3 + jHardware 1.2.0 + jProcesses 1.7.0 + jSensors 4.0.1")
+                .collectorName("OSHI 6.9.3 + jHardware 1.4.0 + jProcesses 1.7.0 + jSensors 4.0.1")
                 .warnings(dedupe(warnings))
                 .loading(false)
                 .batteryPercent(battery.percent())
@@ -490,7 +499,37 @@ public final class OshiCollector implements Collector, AutoCloseable {
         return count == 0 ? -1 : sum / count;
     }
 
-    private CpuSample cpuSample(SensorData sensors, List<String> warnings) {
+    private CpuSample cpuSample(SensorData sensors, List<String> warnings, JHardwareLiveMetrics.Reading live) {
+        if (live != null && live.cpu() != null && live.cpu().loadPercent() >= 0
+                && live.cpu().coreLoadPercents().length > 0) {
+            try {
+                JHardwareLiveMetrics.Cpu reading = live.cpu();
+                double[] cores = reading.coreLoadPercents();
+                long[] frequencies = new long[0];
+                try {
+                    long[] current = processor.getCurrentFreq();
+                    if (current != null) frequencies = current;
+                } catch (RuntimeException | LinkageError e) {
+                    warnings.add("OSHI CPU frequency: " + shortError(e));
+                }
+                double[] coreFreq = new double[cores.length];
+                for (int i = 0; i < frequencies.length && i < coreFreq.length; i++) {
+                    coreFreq[i] = frequencies[i] / 1_000_000.0;
+                }
+                double mhz = reading.mhz();
+                if (mhz <= 0) mhz = averageMhz(frequencies);
+                if (mhz <= 0) {
+                    try {
+                        mhz = processor.getMaxFreq() / 1_000_000.0;
+                    } catch (RuntimeException | LinkageError e) {
+                        warnings.add("OSHI CPU max frequency: " + shortError(e));
+                    }
+                }
+                return new CpuSample(clamp(reading.loadPercent(), 0, 100), cores, coreFreq, mhz);
+            } catch (RuntimeException | LinkageError e) {
+                warnings.add("jHardware CPU: " + shortError(e));
+            }
+        }
         try {
             long[] ticks = processor.getSystemCpuLoadTicks();
             long[][] coreTicks = processor.getProcessorCpuLoadTicks();
@@ -554,7 +593,36 @@ public final class OshiCollector implements Collector, AutoCloseable {
         }
     }
 
-    private MemorySample memorySample(List<String> warnings) {
+    private MemorySample memorySample(List<String> warnings, JHardwareLiveMetrics.Reading live) {
+        if (live != null && live.memory() != null && live.memory().totalGb() > 0
+                && live.memory().availableGb() >= 0) {
+            JHardwareLiveMetrics.Memory m = live.memory();
+            double free = m.freeGb();
+            double cached = m.cachedGb();
+            double buffers = m.buffersGb();
+            double pressureSome = -1;
+            double pressureFull = -1;
+            if (linux) {
+                try {
+                    Map<String, Long> info = meminfo();
+                    double reclaimable = kib(info.get("SReclaimable")) / (double) GIB;
+                    if (cached >= 0) {
+                        cached += reclaimable;
+                    } else {
+                        cached = (kib(info.get("Cached")) + reclaimable) / (double) GIB;
+                    }
+                    if (free < 0) free = kib(info.get("MemFree")) / (double) GIB;
+                    if (buffers < 0) buffers = kib(info.get("Buffers")) / (double) GIB;
+                    double[] pressure = pressure();
+                    pressureSome = pressure[0];
+                    pressureFull = pressure[1];
+                } catch (IOException | RuntimeException e) {
+                    warnings.add("/proc/meminfo extras: " + shortError(e));
+                }
+            }
+            return new MemorySample(m.usedGb(), m.totalGb(), m.availableGb(), free, cached, buffers,
+                    m.swapUsedGb(), m.swapTotalGb(), m.percent(), pressureSome, pressureFull);
+        }
         long total = memory.getTotal();
         long available = memory.getAvailable();
         long used = Math.max(0, total - available);

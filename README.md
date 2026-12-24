@@ -26,6 +26,11 @@ Windows and macOS you still need to build from source (below).
 
 ## Changelog
 
+### 0.3.0
+
+- Faster and more consistent live CPU and memory readings on Linux and Windows, with the previous backend kept as a fallback
+- Everything else continues to work as before
+
 ### 0.2.0
 
 - Dropped JDK 25 requirement — now runs on **JDK 17+** (LTS)

@@ -40,7 +40,7 @@ public final class AboutPage implements PageView {
         javaValue.setText(System.getProperty("java.version", "—"));
         String fx = System.getProperty("javafx.version");
         javafxValue.setText(fx == null || fx.isBlank() ? "—" : fx);
-        sourcesValue.setText("jHardware 1.2.0 · jProcesses 1.7.0 · jSensors 4.0.1 · OSHI 6.9.3");
+        sourcesValue.setText("jHardware 1.4.0 · jProcesses 1.7.0 · jSensors 4.0.1 · OSHI 6.9.3");
         sourcesValue.setWrapText(true);
 
         VBox card = new VBox();
@@ -94,7 +94,7 @@ public final class AboutPage implements PageView {
     private static String version() {
         Package pkg = AboutPage.class.getPackage();
         String v = pkg == null ? null : pkg.getImplementationVersion();
-        return v == null || v.isBlank() ? "0.1.0-SNAPSHOT" : v;
+        return v == null || v.isBlank() ? "0.3.0" : v;
     }
 
     private HBox row(String key, Label value) {
